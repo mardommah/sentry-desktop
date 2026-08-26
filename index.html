@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Sentry Manager</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">Sentry Manager</p>
+          <h1>Error dashboard</h1>
+        </div>
+        <button id="settings-button" class="secondary" type="button">API token</button>
+      </header>
+
+      <form id="token-form" class="token-panel" hidden>
+        <label for="token">Sentry API token</label>
+        <div class="token-row">
+          <input id="token" type="password" autocomplete="off" placeholder="sntryu_…" required />
+          <button type="submit">Connect</button>
+        </div>
+        <small>The token is saved in this application's local data. Alternatively, launch with <code>SENTRY_AUTH_TOKEN</code>.</small>
+      </form>
+
+      <section class="toolbar">
+        <label for="organization">Organization</label>
+        <select id="organization" disabled><option>Not connected</option></select>
+        <label for="project">Project</label>
+        <select id="project" disabled><option>All projects</option></select>
+        <button id="refresh" class="secondary" type="button" disabled>Refresh</button>
+      </section>
+
+      <p id="status" role="status">Enter a token to get started.</p>
+
+      <section class="content">
+        <div class="issues-panel">
+          <div class="section-title"><h2>Issues</h2><span id="issue-count">0</span></div>
+          <div id="issues" class="issues"></div>
+        </div>
+        <article id="detail" class="detail empty">
+          <p>Select an issue to view its details.</p>
+        </article>
+      </section>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
